@@ -1,14 +1,14 @@
 class Node:
     def __init__(self, key, val):
         self.key, self.val = key, val
-        self.prev = self.next = None
+        self.prev = self.next = None 
 
 class LRUCache:
 
     def __init__(self, capacity: int):
-        self.cache = {}
         self.cap = capacity
-        self.left, self.right = Node(0,0), Node(0,0)
+        self.cache = {}
+        self.left, self.right = Node(0, 0), Node(0, 0)
         self.left.next, self.right.prev = self.right, self.left
 
     def remove(self, node):
@@ -37,3 +37,6 @@ class LRUCache:
             lru = self.left.next
             self.remove(lru)
             del self.cache[lru.key]
+
+
+
